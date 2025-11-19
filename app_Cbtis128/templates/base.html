@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CBTIS 128</title>
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
+        <link rel="shortcut icon" href="{% static 'imagenes/favicon.ico' %}" type="image/x-icon">
+        
+        {# AÑADIDO: Bloque para CSS adicional, se carga en el HEAD #}
+        {% block extra_css %}
+        {% endblock %}
+        
+    </head>
+    <body>
+        <div id="fb-root"></div>
+        {# Se recomienda cambiar 'APP_ID' por el ID real de tu aplicación de Facebook #}
+        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v24.0&appId=APP_ID"></script>
+        
+        {% include 'nav.html' %}
+        
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+        
+        {% include 'footer.html' %}
+        <script src="{% static 'script/script.js' %}"></script>
+        
+        {# AÑADIDO: Bloque para JavaScript adicional, se carga al final del BODY #}
+        {% block extra_js %}
+        {% endblock %}
+    </body>
+</html>
